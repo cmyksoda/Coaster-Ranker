@@ -51,7 +51,7 @@ docker exec -it coaster-ranker python3 /app/warm_cache.py --reencode
 
 ## License
 
-Coaster Ranker is free software under the [GNU Affero General Public License, version 3](LICENSE).
+All parts of this repository that are my work are licensed under the [GNU Affero General Public License, version 3 or later](LICENSE).
 
 ---
 
