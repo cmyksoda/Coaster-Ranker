@@ -22,31 +22,23 @@ class ErrorBoundary extends React.Component {
   render() {
     if (!this.state.error) return this.props.children
     return (
-      <div className="cr-app" style={{ padding: '40px 20px' }}>
-        <div style={{ maxWidth: 700, margin: '0 auto' }}>
-          <h1
-            className="cr-display"
-            style={{ fontSize: 34, letterSpacing: '0.05em', margin: '0 0 10px' }}
-          >
-            SOMETHING BROKE
-          </h1>
-          <p
-            className="cr-text-soft"
-            style={{ fontSize: 14, lineHeight: 1.5, marginBottom: 18 }}
-          >
+      <div className="cr-error-shell">
+        <div className="cr-error-card">
+          <h1 className="cr-section-title">Something broke</h1>
+          <p className="cr-section-lead">
             Your ranking progress is saved. Reload the page to pick up where you left off.
           </p>
-          <pre className="cr-mono" style={{
-            fontSize: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
-            border: '1px solid var(--border)', background: 'var(--surface)',
-            padding: 14, marginBottom: 18,
-          }}>
+          <pre className="cr-error-trace">
             {String(
               this.state.error
               && (this.state.error.stack || this.state.error.message || this.state.error)
             )}
           </pre>
-          <button className="cr-btn primary" onClick={() => window.location.reload()}>
+          <button
+            type="button"
+            className="cr-btn cr-btn-primary"
+            onClick={() => window.location.reload()}
+          >
             Reload
           </button>
         </div>

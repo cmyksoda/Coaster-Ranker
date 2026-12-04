@@ -640,8 +640,8 @@ def _qkey(name, park):
     return f"{_norm(name)}|{canonical_park(park)}"
 
 
-def resolve_coaster(name, park, fallback_type="", known_path=None):
-    """(image_url, type). Hits the network only on a cache miss.
+def resolve_coaster_details(name, park, fallback_type="", known_path=None):
+    """(image_url, type, rcdb_url). Hits the network only on a cache miss.
 
     known_path skips the name search entirely. Warming from a park's own RCDB
     listing already knows each ride's page, and trusting it is both cheaper and
@@ -649,10 +649,14 @@ def resolve_coaster(name, park, fallback_type="", known_path=None):
     """
     qkey = _qkey(name, park)
 
-    rows = db_query("SELECT ckey, ctype FROM lookup WHERE qkey=?", (qkey,))
+    rows = db_query("SELECT ckey, ctype, rcdb FROM lookup WHERE qkey=?", (qkey,))
     if rows:
-        ckey, ctype = rows[0]
-        return (image_url(ckey) if ckey else None), (ctype or fallback_type or "Unknown")
+        ckey, ctype, rcdb_path = rows[0]
+        return (
+            image_url(ckey) if ckey else None,
+            ctype or fallback_type or "Unknown",
+            (RCDB + rcdb_path) if rcdb_path else None,
+        )
 
     # One thread does the work; the rest wait and then read the cache.
     with _inflight_lock:
@@ -663,10 +667,14 @@ def resolve_coaster(name, park, fallback_type="", known_path=None):
     if not first:
         with lock:
             pass
-        rows = db_query("SELECT ckey, ctype FROM lookup WHERE qkey=?", (qkey,))
+        rows = db_query("SELECT ckey, ctype, rcdb FROM lookup WHERE qkey=?", (qkey,))
         if rows:
-            ckey, ctype = rows[0]
-            return (image_url(ckey) if ckey else None), (ctype or fallback_type or "Unknown")
+            ckey, ctype, rcdb_path = rows[0]
+            return (
+                image_url(ckey) if ckey else None,
+                ctype or fallback_type or "Unknown",
+                (RCDB + rcdb_path) if rcdb_path else None,
+            )
 
     with lock:
         try:
@@ -711,10 +719,20 @@ def resolve_coaster(name, park, fallback_type="", known_path=None):
 
             db_write("INSERT OR REPLACE INTO lookup VALUES (?,?,?,?,?)",
                      (qkey, ckey, ctype, rcdb_path, int(time.time())))
-            return (image_url(ckey) if ckey else None), ctype
+            return (
+                image_url(ckey) if ckey else None,
+                ctype,
+                (RCDB + rcdb_path) if rcdb_path else None,
+            )
         finally:
             with _inflight_lock:
                 _inflight.pop(qkey, None)
+
+
+def resolve_coaster(name, park, fallback_type="", known_path=None):
+    """(image_url, type). Hits the network only on a cache miss."""
+    url, ctype, _rcdb = resolve_coaster_details(name, park, fallback_type, known_path)
+    return url, ctype
 
 
 # --------------------------------------------------------------------------
@@ -734,10 +752,17 @@ class CoasterRequest(BaseModel):
 @app.post("/api/fetch_coaster")
 def fetch_coaster(req: CoasterRequest):
     try:
-        url, ctype = resolve_coaster(req.name, req.park, req.type)
+        url, ctype, rcdb_url = resolve_coaster_details(req.name, req.park, req.type)
     except Exception:
-        url, ctype = None, (req.type or "Unknown")
-    return {"id": req.id, "name": req.name, "park": req.park, "type": ctype, "image": url}
+        url, ctype, rcdb_url = None, (req.type or "Unknown"), None
+    return {
+        "id": req.id,
+        "name": req.name,
+        "park": req.park,
+        "type": ctype,
+        "image": url,
+        "rcdb": rcdb_url,
+    }
 
 
 @app.get("/api/cache/stats")

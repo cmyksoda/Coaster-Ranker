@@ -44,8 +44,7 @@ docker exec -it coaster-ranker python3 /app/warm_cache.py --reencode
 
 - **[Claude-Pairwise-Coaster-Ranker](https://github.com/coasterrankerburner-gif/Claude-Pairwise-Coaster-Ranker)** by coasterrankerburner-gif, which this project is derived from
 - **[RCDB](https://rcdb.com)**, the Roller Coaster DataBase, for the coaster data and photography, with Coasterpedia and Wikipedia as fallbacks
-- **[Catppuccin](https://github.com/catppuccin)**, for the Latte (light) and Mocha (dark) color schemes
-- **Bebas Neue** by Ryoichi Tsunekawa, **DM Sans** by the DM Sans Project Authors (Colophon Foundry), and **JetBrains Mono** by JetBrains, the typefaces, loaded from Google Fonts
+- **Fredoka** by Milena Brandão, **Albert Sans** by Andreas Rasmussen, and **Red Hat Mono** by Red Hat and MCKL, the typefaces, loaded from Google Fonts
 - **React** by Meta and contributors, **Vite** by Evan You and contributors, **Lucide** icons by the Lucide contributors, **PapaParse** by Matt Holt and contributors, and **react-dropzone** by Param Aggarwal and contributors, for the interface and list importing
 - **FastAPI** by Sebastián Ramírez, **Uvicorn** by Tom Christie and contributors, and **Pillow** by Jeffrey "Alex" Clark and contributors, for the image server
 
