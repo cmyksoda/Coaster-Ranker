@@ -20,10 +20,6 @@ import uvicorn
 
 from PIL import Image, ImageOps
 
-# --------------------------------------------------------------------------
-# Config
-# --------------------------------------------------------------------------
-
 CACHE_DIR = os.environ.get("CACHE_DIR", "cache")
 IMAGE_DIR = os.path.join(CACHE_DIR, "images")
 SOURCE_DIR = os.path.join(CACHE_DIR, "source")
@@ -184,10 +180,6 @@ def rcdb_full_results(query_squashed, retries=3):
                 time.sleep(1.0 * (attempt + 1))
     return []
 
-
-# --------------------------------------------------------------------------
-# RCDB scraping
-# --------------------------------------------------------------------------
 
 # The card image slot is `aspect-ratio: 16/10` with `object-fit: cover`, so a
 # portrait photo loses ~60% of its height to the crop - usually the coaster.
@@ -533,10 +525,6 @@ def wikipedia_image_url(name, park):
     return None
 
 
-# --------------------------------------------------------------------------
-# Image cache
-# --------------------------------------------------------------------------
-
 _MAGIC = [
     (b"\xff\xd8\xff", "jpg"),
     (b"\x89PNG\r\n\x1a\n", "png"),
@@ -737,10 +725,6 @@ def resolve_coaster(name, park, fallback_type="", known_path=None):
     url, ctype, _rcdb = resolve_coaster_details(name, park, fallback_type, known_path)
     return url, ctype
 
-
-# --------------------------------------------------------------------------
-# Routes
-# --------------------------------------------------------------------------
 
 class CoasterRequest(BaseModel):
     id: int

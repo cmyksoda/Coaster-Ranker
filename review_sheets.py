@@ -46,11 +46,11 @@ def _font(size):
 def cover_crop(img, w, h):
     """Replicate CSS object-fit: cover."""
     src_ar, dst_ar = img.width / img.height, w / h
-    if src_ar > dst_ar:                      # too wide - trim sides
+    if src_ar > dst_ar:
         new_w = int(img.height * dst_ar)
         left = (img.width - new_w) // 2
         img = img.crop((left, 0, left + new_w, img.height))
-    else:                                    # too tall - trim top/bottom
+    else:
         new_h = int(img.width / dst_ar)
         top = (img.height - new_h) // 2
         img = img.crop((0, top, img.width, top + new_h))

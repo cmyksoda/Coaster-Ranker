@@ -79,7 +79,7 @@ def candidates_for(rcdb_path, exclude, n=N_CAND):
         if b.RCDB + big["url"] in exclude:
             continue
         w, h = big.get("width") or 0, big.get("height") or 0
-        if not w or not h or w < h:          # landscape only
+        if not w or not h or w < h:
             continue
         # smallest size at least 300px wide keeps the review fetch light
         thumbs = sorted(sizes, key=lambda s: s.get("width", 0) or 0)
