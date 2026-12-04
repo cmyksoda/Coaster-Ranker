@@ -153,7 +153,6 @@ select:focus-visible {
   min-height: 100dvh;
 }
 
-/* Header */
 .cr-header-wrap {
   padding: clamp(14px, 2.2vw, 22px) clamp(16px, 3.6vw, 40px) 0;
 }
@@ -230,7 +229,6 @@ select:focus-visible {
   padding: clamp(14px, 2vw, 20px) clamp(16px, 3.6vw, 40px) var(--s5);
 }
 
-/* Icons & Buttons */
 .cr-ico {
   width: 16px;
   height: 16px;
@@ -316,7 +314,6 @@ select:focus-visible {
   color: var(--pink);
 }
 
-/* Loading & Fetching States */
 .cr-center-state {
   min-height: 100dvh;
   display: flex;
@@ -350,7 +347,6 @@ select:focus-visible {
   color: var(--muted);
 }
 
-/* Progress Bar */
 .cr-progress {
   margin-bottom: var(--s4);
   padding: 12px 20px 14px;
@@ -396,7 +392,6 @@ select:focus-visible {
   transition: width 260ms var(--ease);
 }
 
-/* Compare Showdown */
 .cr-compare-stage {
   position: relative;
 }
@@ -974,7 +969,6 @@ select:focus-visible {
   margin-inline-start: auto;
 }
 
-/* Shared Panels */
 .cr-panel-top {
   margin-bottom: var(--s4);
 }
@@ -1152,7 +1146,6 @@ select:focus-visible {
   color: var(--pink);
 }
 
-/* Final & Standings */
 .cr-final-head {
   margin-bottom: var(--s5);
 }
@@ -1430,7 +1423,6 @@ select:focus-visible {
   gap: 10px;
 }
 
-/* Modals */
 .cr-modal-bg {
   position: fixed;
   inset: 0;
@@ -1484,7 +1476,6 @@ select:focus-visible {
   padding-top: var(--s2);
 }
 
-/* Error Boundary */
 .cr-error-shell {
   min-height: 100dvh;
   padding: var(--s5) var(--s4);
