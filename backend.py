@@ -431,10 +431,6 @@ def park_score(candidate_text, park):
     return 10 * len(overlap) - 3 * len(extra) - 2 * len(missing)
 
 
-def park_matches(candidate_text, park):
-    return park_score(candidate_text, park) is not None
-
-
 def _best_by_park(candidates, park):
     """candidates: [(path, text), ...] -> the path whose park fits best."""
     best, best_score = None, None

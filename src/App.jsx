@@ -507,7 +507,7 @@ export default function App() {
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [copiedMode, setCopiedMode] = useState('');
   const [keyPulse, setKeyPulse] = useState(0);
-  const [fetchingState, setFetchingState] = useState({ active: false, current: 0, total: 0 });
+  const [fetchingState, setFetchingState] = useState({ current: 0, total: 0 });
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem(THEME_KEY) || 'light';
@@ -712,7 +712,7 @@ export default function App() {
 
   async function handleImportReady(parsed) {
     rcdbBackfillStartedRef.current = true;
-    setFetchingState({ active: true, current: 0, total: parsed.length });
+    setFetchingState({ current: 0, total: parsed.length });
     setSaveData(null);
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -752,7 +752,7 @@ export default function App() {
       setCoasters([...enriched]);
     }
 
-    setFetchingState({ active: false, current: 0, total: 0 });
+    setFetchingState({ current: 0, total: 0 });
     setView('mode');
   }
 
@@ -864,7 +864,7 @@ export default function App() {
       </div>
 
       <div className="cr-container">
-        <main className="cr-main">
+        <main>
           {showProgress && (
             <div className="cr-progress" aria-label="Ranking progress">
               <div className="cr-progress-head">
@@ -1046,7 +1046,7 @@ function SetupView({ hasExisting, onCancel, onReady }) {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
   return (
-    <section className="cr-panel cr-setup" aria-labelledby="setup-heading">
+    <section aria-labelledby="setup-heading">
       {hasExisting && (
         <div className="cr-panel-top">
           <button type="button" className="cr-btn cr-btn-ghost" onClick={onCancel}>
@@ -1142,7 +1142,7 @@ function ModeSelector({ n, isRankMore, minK, backLabel, onBack, onStart }) {
   }
 
   return (
-    <section className="cr-panel cr-modes" aria-labelledby="mode-heading">
+    <section aria-labelledby="mode-heading">
       <div className="cr-panel-top">
         <button type="button" className="cr-btn cr-btn-ghost" onClick={onBack}>
           <ArrowLeft className="cr-ico" aria-hidden="true" />
@@ -1701,7 +1701,7 @@ function StandingsView({ state, coasters, onBack }) {
   }
 
   return (
-    <section className="cr-panel cr-standings" aria-labelledby="standings-heading">
+    <section aria-labelledby="standings-heading">
       <div className="cr-panel-top">
         <button type="button" className="cr-btn cr-btn-ghost" onClick={onBack}>
           <ArrowLeft className="cr-ico" aria-hidden="true" />
@@ -1772,7 +1772,7 @@ function FinalView({
 
   if (!ranking || ranking.length === 0) {
     return (
-      <section className="cr-panel cr-final" aria-labelledby="final-heading">
+      <section aria-labelledby="final-heading">
         <div className="cr-final-head">
           <div className="cr-final-title-wrap">
             <Trophy className="cr-ico-lg" aria-hidden="true" />
@@ -1810,7 +1810,7 @@ function FinalView({
   const podiumIndices = [0, 1, 2].filter((i) => displayRank[i]);
 
   return (
-    <section className="cr-panel cr-final" aria-labelledby="final-heading">
+    <section aria-labelledby="final-heading">
       <div className="cr-final-head">
         <div className="cr-final-title-wrap">
           <Trophy className="cr-ico-lg" aria-hidden="true" />
@@ -1849,7 +1849,7 @@ function FinalView({
           const place = i === 0 ? 'gold' : i === 1 ? 'silver' : 'bronze';
           const m = getManufacturerInfo(c.type);
           return (
-            <article key={c.id} className={`cr-podium-card is-${place}`} data-place={i + 1}>
+            <article key={c.id} className={`cr-podium-card is-${place}`}>
               <CoasterImage coaster={c} onUpdate={noopUpdate} eager />
               <div className="cr-podium-body">
                 <span className="cr-podium-rank">#{i + 1}</span>
