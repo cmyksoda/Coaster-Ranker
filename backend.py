@@ -43,7 +43,9 @@ MIN_INTERVAL = float(os.environ.get("MIN_INTERVAL", "0.34"))
 HTTP_TIMEOUT = float(os.environ.get("HTTP_TIMEOUT", "20"))
 
 # "*" keeps the old behaviour; set to your tunnel origin to lock the API down.
-ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+ALLOWED_ORIGINS = [
+    o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()
+]
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
@@ -284,6 +286,7 @@ PARK_ALIASES = {
     "disneyshollywoodstudios": "waltdisneyworlddisneyshollywoodstudios",
     "animalkingdom": "waltdisneyworlddisneysanimalkingdom",
     "disneysanimalkingdom": "waltdisneyworlddisneysanimalkingdom",
+
     # Disneyland Resort
     "disneylandpark": "disneyland",
     "disneylandanaheim": "disneyland",
@@ -291,21 +294,25 @@ PARK_ALIASES = {
     "californiaadventure": "disneycaliforniaadventurepark",
     "disneycaliforniaadventure": "disneycaliforniaadventurepark",
     "dca": "disneycaliforniaadventurepark",
+
     # Disneyland Paris
     "disneylandparis": "disneylandparisdisneylandpark",
     "parcdisneyland": "disneylandparisdisneylandpark",
     "waltdisneystudios": "disneylandpariswaltdisneystudiospark",
     "waltdisneystudiospark": "disneylandpariswaltdisneystudiospark",
     "disneyadventureworld": "disneylandpariswaltdisneystudiospark",
+
     # Universal
     "islandsofadventure": "universalsislandsofadventure",
     "universalislandsofadventure": "universalsislandsofadventure",
     "ioa": "universalsislandsofadventure",
     "epicuniverse": "universalepicuniverse",
     "universalsepicuniverse": "universalepicuniverse",
+
     # Six Flags / misc spelling
     "greatescape": "sixflagsgreatescape",
     "thegreatescape": "sixflagsgreatescape",
+
     # Busch Gardens / SeaWorld
     "buschgardenstampa": "buschgardenstampabay",
     "buschgardensvirginia": "buschgardenswilliamsburg",

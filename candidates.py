@@ -108,7 +108,11 @@ def build(qkeys, out_dir):
         row = i % ROWS_PER_SHEET
         if row == 0:
             if sheet:
-                sheet.save(os.path.join(out_dir, f"cand-{n_sheets:02d}.jpg"), quality=86, optimize=True)
+                sheet.save(
+                    os.path.join(out_dir, f"cand-{n_sheets:02d}.jpg"),
+                    quality=86,
+                    optimize=True,
+                )
             n_sheets += 1
             sheet = Image.new("RGB", (sheet_w, sheet_h), (22, 22, 30))
             draw = ImageDraw.Draw(sheet)
@@ -130,7 +134,12 @@ def build(qkeys, out_dir):
             except Exception:
                 draw.rectangle([x, y, x + CELL_W, y + CELL_H], fill=(60, 30, 30))
             draw.rectangle([x, y + CELL_H, x + CELL_W, y + CELL_H + LABEL_H], fill=(38, 38, 50))
-            draw.text((x + 4, y + CELL_H + 4), f"[{c + 1}]  {w}x{h}", font=small, fill=(230, 230, 245))
+            draw.text(
+                (x + 4, y + CELL_H + 4),
+                f"[{c + 1}]  {w}x{h}",
+                font=small,
+                fill=(230, 230, 245),
+            )
             man.write(f"{qkey}\t{c + 1}\t{full_url}\t{w}x{h}\n")
         if not cands:
             draw.text((PAD, y0 + ROW_LABEL_H + 8), "no landscape candidates left",

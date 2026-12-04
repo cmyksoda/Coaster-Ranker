@@ -629,7 +629,9 @@ export default function App() {
   }, [runtimeState, view]);
 
   const updateCoaster = useCallback((id, updates) => {
-    setCoasters((prev) => (prev ? prev.map((c) => (c.id === id ? { ...c, ...updates } : c)) : prev));
+    setCoasters((prev) =>
+      prev ? prev.map((c) => (c.id === id ? { ...c, ...updates } : c)) : prev,
+    );
   }, []);
 
   function persist(data) {
@@ -809,7 +811,8 @@ export default function App() {
   const isDark = theme === 'dark';
   const showProgress =
     Boolean(runtimeState && saveData && hasList) && (view === 'compare' || view === 'standings');
-  const total = hasList && saveData ? estimateComparisons(coasters.length, saveData.mode, saveData.k) : 0;
+  const total =
+    hasList && saveData ? estimateComparisons(coasters.length, saveData.mode, saveData.k) : 0;
   const count = runtimeState ? runtimeState.comparisonCount : 0;
   const pct = runtimeState && runtimeState.done
     ? 100
@@ -896,7 +899,8 @@ export default function App() {
             />
           )}
 
-          {hasList && (view === 'mode' || view === 'rank-more' || (!saveData && view !== 'setup')) && (
+          {hasList &&
+            (view === 'mode' || view === 'rank-more' || (!saveData && view !== 'setup')) && (
             <ModeSelector
               n={coasters.length}
               isRankMore={view === 'rank-more'}
@@ -1924,6 +1928,7 @@ function FinalView({
             <span>Undo last</span>
           </button>
         </div>
+
         <div className="cr-btn-group">
           {isTopK && ranking.length < totalN && (
             <button

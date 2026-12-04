@@ -47,6 +47,7 @@ CHAINS = {
         "Worlds of Fun",
         "Michigan's Adventure",
     ],
+
     "six-flags": [
         "Six Flags Magic Mountain",
         "Six Flags Great Adventure",
@@ -65,6 +66,7 @@ CHAINS = {
         # Closed after the 2025 season; listed for completeness, returns nothing.
         ("Six Flags America", "/4558.htm"),
     ],
+
     "seaworld": [
         "SeaWorld Orlando",
         "SeaWorld San Antonio",
@@ -75,6 +77,7 @@ CHAINS = {
         ("Sesame Place San Diego", "/17798.htm"),
         ("SeaWorld Abu Dhabi", "/19054.htm"),
     ],
+
     # Merlin runs Legoland and the big British parks; grouped as one operator.
     "merlin": [
         "Alton Towers",
@@ -91,6 +94,7 @@ CHAINS = {
         "Legoland Malaysia",
         "Legoland New York",
     ],
+
     # Palace Entertainment: several well-known US parks under one owner.
     "palace": [
         "Kennywood",
@@ -100,6 +104,7 @@ CHAINS = {
         "Story Land",
         "Splish Splash",
     ],
+
     "parques-reunidos": [
         "Mirabilandia",
         "Bobbejaanland",
@@ -108,6 +113,7 @@ CHAINS = {
         "Parque Warner Madrid",
         "Tusenfryd",
     ],
+
     # Compagnie des Alpes -- the Walibi/Parc Asterix group.
     "cda": [
         "Parc Asterix",
@@ -117,15 +123,18 @@ CHAINS = {
         "Bellewaerde",
         "Futuroscope",
     ],
+
     "herschend": [
         "Dollywood",
         ("Silver Dollar City", "/4579.htm"),
         "Wild Adventures",
         "Kentucky Kingdom",
     ],
+
     "hershey": [
         "Hersheypark",
     ],
+
     "universal": [
         ("Universal Studios Florida", "/4736.htm"),
         ("Universal's Islands of Adventure", "/4734.htm"),
@@ -135,6 +144,7 @@ CHAINS = {
         ("Universal Studios Singapore", "/4859.htm"),
         ("Universal Studios Beijing", "/17287.htm"),
     ],
+
     "disney": [
         ("Walt Disney World - Magic Kingdom", "/4597.htm"),
         ("Walt Disney World - Epcot", "/15503.htm"),
@@ -149,6 +159,7 @@ CHAINS = {
         ("Hong Kong Disneyland", "/5279.htm"),
         ("Shanghai Disneyland", "/6556.htm"),
     ],
+
     # ---- independents -------------------------------------------------------
     # Grouped by region so a run can be scoped. RCDB names both Florida Fun
     # Spots plain "Fun Spot America", so those three are pinned by id.
@@ -207,6 +218,7 @@ CHAINS = {
         # Permanently closed; listed for completeness, returns nothing.
         ("Fun Spot America Atlanta", "/6125.htm"),
     ],
+
     "indie-europe": [
         "Europa-Park",
         "Efteling",
@@ -255,6 +267,7 @@ CHAINS = {
         "Familypark",
         "Sochi Park",
     ],
+
     "indie-asia": [
         "Fuji-Q Highland",
         "Nagashima Spa Land",
@@ -284,6 +297,7 @@ CHAINS = {
         "Genting SkyWorlds",
         "Vinpearl Land",
     ],
+
     "indie-latam": [
         "Parque del Cafe",
         "Beto Carrero World",
@@ -294,6 +308,7 @@ CHAINS = {
         "Mundo Petapa",
         ("Mundo Aventura", "/5047.htm"),
     ],
+
     "indie-oceania": [
         # Both would otherwise match a same-named park abroad: "Dreamworld"
         # finds Thailand's Dream World, "Adventure World" finds Six Flags America.
