@@ -998,18 +998,52 @@ select:focus-visible {
   gap: var(--s5);
 }
 
-@media (width >= 52rem) {
-  .cr-setup-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-}
-
 .cr-drop-col,
 .cr-paste-col {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
+}
+
+@media (width >= 52rem) {
+  .cr-setup-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: var(--s5);
+    row-gap: var(--s3);
+    align-items: stretch;
+  }
+
+  .cr-drop-col,
+  .cr-paste-col {
+    display: contents;
+  }
+
+  .cr-setup-grid .cr-field-label {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cr-setup-grid .cr-dropzone {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .cr-setup-grid .cr-textarea {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .cr-setup-grid .cr-helper {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .cr-setup-grid .cr-paste-col > :last-child {
+    grid-column: 2;
+    grid-row: 4;
+  }
 }
 
 .cr-dropzone {
