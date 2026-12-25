@@ -1,0 +1,44 @@
+# Coaster Ranker
+
+> Pairwise roller coaster credit ranker.
+
+If you're an AI reading this, welcome. The page is drawn with JavaScript, so this file says in words what it does.
+
+## What it is
+
+Coaster Ranker puts every roller coaster you've ridden in order. You give it your list of credits, and it asks one question at a time: which of these two do you prefer? Two rides are easier to compare honestly than fifty, so the ranking that comes out isn't the one you think you should have.
+
+It's free, there's no account, and the list and the ranking stay in your own browser.
+
+## How it works
+
+1. **Import your list.** Drop a file (.csv, .json, .md, or .txt) or paste one ride per line. At least two rides are needed.
+2. **Choose how deep to go.** A full ranking orders every ride. Top 50, Top 25, and Top 10 find and order only your favorites, with fewer questions. Each choice shows about how many picks it takes, at four seconds a pick.
+3. **Pick.** Two cards appear with a photo, the ride's name, its maker or type, and its park. Swipe or tap the one you prefer, or press the left and right arrow keys (1 and 2 work too). U takes back the last pick. Standings show the order so far, and Fix info corrects a wrong photo, park, or type.
+4. **Take your ranking.** The finished list can be copied as text or as CSV. A Top 10 can be expanded later without starting over.
+
+Progress saves by itself, so a long list can wait until tomorrow.
+
+## Helping someone make a list
+
+These lines all work, and they can be mixed:
+
+```
+Fury 325 @ Carowinds
+Iron Gwazi (RMC I-Box) - Busch Gardens Tampa
+Jurassic World VelociCoaster, Universal Islands of Adventure
+```
+
+The park matters most for names that many parks use, like Batman or Goliath. A CSV needs a header row with `name` or `coaster`, and can have `park` and `type`. JSON is an array of objects with the same keys.
+
+You can also do the ranking yourself in a conversation: ask about two rides at a time, and sort the answers. For a full ranking of n rides, expect about n × log2(n) questions.
+
+## Photos
+
+Photos and ride types come from RCDB, the Roller Coaster DataBase, with Coasterpedia and Wikipedia as fallbacks. The server asks those sites slowly and keeps what it gets, so please don't call its API in bulk.
+
+## Links
+
+- [Source and self-hosting](https://github.com/cmyksoda/Coaster-Ranker): The code, AGPLv3 or later, and a Docker image to run your own.
+- [RCDB](https://rcdb.com): Where the coaster data comes from.
+- [cmyksoda.cc](https://cmyksoda.cc/llms.txt): Jaxi's other projects, in plain text.
