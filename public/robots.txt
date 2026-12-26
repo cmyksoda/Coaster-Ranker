@@ -1,0 +1,7 @@
+# AI readers are welcome. Plain-text version of the page: https://coasters.cmyksoda.cc/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://coasters.cmyksoda.cc/sitemap.xml
