@@ -2,6 +2,5 @@
 
 User-agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://coasters.cmyksoda.cc/sitemap.xml
